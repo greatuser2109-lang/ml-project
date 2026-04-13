@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindMetric | Daily Activity Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <meta name="description" content="Predict and track your cumulative stress based on daily activities.">
+    <!-- Include Chart.js for the Stress Curve -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>MindMetric <span style="color: var(--accent-secondary); font-weight: 300;">Daily</span></h1>
+            <p>Log your activities and visualize your real-time stress curve</p>
+        </header>
+
+        <main class="grid-layout">
+            <!-- Left Column: Activity Logging -->
+            <div class="left-panel">
+                <section class="card form-card" id="setup-card">
+                    <h2>Daily Setup</h2>
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label for="wake-time">Wake-Up Time</label>
+                            <input type="time" id="wake-time" value="07:00">
+                        </div>
+                        <div class="input-group">
+                            <label for="sleep-hours">Hours Slept Last Night</label>
+                            <input type="number" id="sleep-hours" value="8" min="0" max="24" step="0.5">
+                        </div>
+                    </div>
+                    <button class="btn-primary" id="start-day-btn">Initialize Day</button>
+                </section>
+
+                <section class="card form-card" id="log-card" style="display: none; opacity: 0; transition: opacity 0.5s;">
+                    <h2>Plan Schedule</h2>
+                    <div class="input-group">
+                        <label for="act-name">Activity Name</label>
+                        <input type="text" id="act-name" placeholder="e.g. Morning Commute, Team Meeting">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="act-type">Type</label>
+                        <select id="act-type">
+                            <option value="work">Work / Mental</option>
+                            <option value="physical">Physical Activity</option>
+                            <option value="social">Social Interaction</option>
+                            <option value="relax">Relaxation / Break</option>
+                            <option value="commute">Commute / Travel</option>
+                        </select>
+                    </div>
+
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label for="act-start">Start Time</label>
+                            <input type="time" id="act-start">
+                        </div>
+                        <div class="input-group">
+                            <label for="act-end">End Time</label>
+                            <input type="time" id="act-end">
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="act-intensity">Perceived Intensity / Effort (1-10)</label>
+                        <input type="range" id="act-intensity" min="1" max="10" value="5" oninput="document.getElementById('intensity-val').innerText = this.value">
+                        <div style="text-align: right; color: var(--accent-primary); font-weight: 600;" id="intensity-val">5</div>
+                    </div>
+
+                    <button class="btn-primary" id="add-btn">Add to Schedule</button>
+                    <button class="btn-secondary" id="calc-btn" style="margin-top: 15px; width: 100%; border: 1px solid var(--accent-primary); background: transparent; color: #fff; padding: 12px; border-radius: 8px; cursor: pointer; font-family: 'Outfit', sans-serif; font-weight: 600; transition: all 0.3s;">Calculate Final Stress</button>
+                </section>
+
+                <section class="card timeline-card">
+                    <h2>Today's Timeline</h2>
+                    <div class="activity-list" id="activity-list">
+                        <!-- Activities will be injected here -->
+                        <div class="empty-state">No activities scheduled yet. Add items to your daily schedule!</div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Right Column: Analytics & Prediction -->
+            <div class="right-panel">
+                <section class="card dashboard-card">
+                    <h2>Current State</h2>
+                    <div class="stress-meter-horizontal">
+                        <div class="meter-bar">
+                            <div class="meter-fill" id="meter-fill" style="width: 0%; background: #06b6d4;"></div>
+                        </div>
+                        <div class="meter-stats">
+                            <div>Score: <span id="current-score" style="font-weight:bold; font-size: 1.5rem;">0.0</span> / 10</div>
+                            <div id="stress-status" style="color: #06b6d4; font-weight: 600;">Calm</div>
+                        </div>
+                    </div>
+
+                    <div class="chart-container" style="position: relative; height:250px; width:100%; margin-top: 30px;">
+                        <canvas id="stressChart"></canvas>
+                    </div>
+                </section>
+
+                <section class="card recommendation-card">
+                    <h2>AI Guidance</h2>
+                    <div class="recommendations" id="recommendation-list">
+                        <div class="rec-item">
+                            <div class="pulse-icon" style="background:var(--accent-secondary)"></div>
+                            <span>Awaiting your first activity log to generate insights.</span>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
